@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Raisah Florist - Katalog & Dashboard Customer</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR (customer) -->
+<header class="nav page-header">
+    <div class="logo">Raisah<span class="dot">.</span>Florist</div>
+
+    <ul class="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#review">Review</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons">
+        <i class="fa-regular fa-heart" title="Favorit"></i>
+        <i class="fa-solid fa-cart-shopping" title="Keranjang"></i>
+        <i class="fa-regular fa-user" title="Login" onclick="window.location='login.html'"></i>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Fresh Flowers</h1>
+        <h2>Natural & Beautiful Flowers</h2>
+        <p>Temukan berbagai pilihan bunga segar, buket hadiah, dekorasi, dan banyak lagi di Raisah Florist.</p>
+        <button class="btn" onclick="location.href='#products'">Shop Now</button>
+    </div>
+    <div class="hero-img">
+        <img src="https://i.imgur.com/7E3XhUj.png" alt="Flowers" />
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="section-title">About Our Shop</h2>
+    <p class="about-text">
+        Raisah Florist adalah toko bunga yang menyediakan berbagai jenis bunga segar dan rangkaian bunga berkualitas tinggi.
+        Kami berkomitmen memberikan layanan terbaik untuk setiap pelanggan.
+    </p>
+</section>
+
+<!-- PRODUCTS / KATALOG -->
+<h2 class="catalog-title" id="products">Katalog Produk</h2>
+<section class="catalog-content">
+
+    <div class="product" onclick="pesanProduk('Buket Mawar', 150000)">
+        <img src="https://i.imgur.com/7E3XhUj.png" alt="Buket Mawar">
+        <h3>Buket Mawar</h3>
+        <p>Rp 150.000</p>
+        <button class="btn" onclick="pesanProduk('Buket Mawar',150000); event.stopPropagation();">Pesan Sekarang</button>
+    </div>
+
+    <div class="product" onclick="pesanProduk('Buket Lily', 180000)">
+        <img src="https://i.imgur.com/ZZ4lVeU.png" alt="Buket Lily">
+        <h3>Buket Lily</h3>
+        <p>Rp 180.000</p>
+        <button class="btn" onclick="pesanProduk('Buket Lily',180000); event.stopPropagation();">Pesan Sekarang</button>
+    </div>
+
+    <div class="product" onclick="openCustomPopup()">
+        <img src="https://i.imgur.com/ZZ4lVeU.png" alt="Custom Bouquet">
+        <h3>Bouquet Custom</h3>
+        <p>Request sesuai keinginan</p>
+        <button class="btn" onclick="openCustomPopup(); event.stopPropagation();">Pesan Custom</button>
+    </div>
+
+</section>
+
+<!-- POPUP FORM -->
+<div id="popup" class="popup" aria-hidden="true">
+    <div class="popup-content">
+        <h3>Form Pemesanan</h3>
+
+        <input type="text" id="Nama" placeholder="Nama" required>
+        <input type="text" id="NoWhatsApp" placeholder="No. WhatsApp" required>
+        <input type="number" id="Jumlah" placeholder="Jumlah" required>
+        <input type="text" id="Produk" readonly>
+        <input type="number" id="Harga" readonly>
+        <input type="date" id="DueDate" required>
+
+        <button class="btn" onclick="kirimPesanan()">Kirim Pesanan</button>
+        <button class="btn-back" onclick="tutupPopup()">Batal</button>
+    </div>
+</div>
+
+<!-- POPUP CUSTOM -->
+<div id="popupCustom" class="popup" aria-hidden="true">
+    <div class="popup-content">
+        <h3>Pesanan Custom</h3>
+
+        <input type="text" id="custName" placeholder="Nama Customer" required>
+        <input type="text" id="custWhatsApp" placeholder="No. WhatsApp" required>
+        <input type="text" id="custFlower" placeholder="Jenis bunga (bebas request)">
+        <input type="number" id="custBudget" placeholder="Budget (Rp)" required>
+        <textarea id="custNote" placeholder="Catatan tambahan..."></textarea>
+        <input type="date" id="custDue" required>
+
+        <button class="btn" onclick="kirimCustomOrder()">Kirim Pesanan</button>
+        <button class="btn-back" onclick="closeCustomPopup()">Batal</button>
+    </div>
+</div>
+
+<!-- REVIEW -->
+<section class="review" id="review">
+    <h2 class="section-title">Customer Reviews</h2>
+
+    <div class="review-container">
+
+        <!-- KIRI: FORM REVIEW -->
+        <div class="review-form">
+            <h3>Kirim Ulasan Anda</h3>
+
+            <form id="reviewForm">
+                <div class="input-group">
+                    <label for="reviewNama">Nama</label>
+                    <input type="text" id="reviewNama" placeholder="Masukkan nama Anda" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Rating</label>
+                    <div class="rating">
+                        <i class="fa-solid fa-star star" data-value="1"></i>
+                        <i class="fa-solid fa-star star" data-value="2"></i>
+                        <i class="fa-solid fa-star star" data-value="3"></i>
+                        <i class="fa-solid fa-star star" data-value="4"></i>
+                        <i class="fa-solid fa-star star" data-value="5"></i>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="pesan">Ulasan</label>
+                    <textarea id="pesan" placeholder="Tulis ulasan Anda..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Kirim Review</button>
+            </form>
+        </div>
+
+        <!-- KANAN: LIST REVIEW (DENGAN SCROLL) -->
+        <div id="reviewList" class="review-list">
+            <div class="review-card">
+                <div class="avatar">A</div>
+                <div class="bubble">
+                    <div class="stars">★★★★★</div>
+                    <p>Pelayanan cepat dan kualitas bunganya bagus!</p>
+                    <span>- Ayu</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <div class="contact-card">
+                <i class="fa-brands fa-whatsapp"></i>
+                <div>
+                    <h4>WhatsApp</h4>
+                    <a href="https://wa.me/6281234567890" target="_blank">Chat via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <i class="fa-brands fa-instagram"></i>
+                <div>
+                    <h4>Instagram</h4>
+                    <a href="https://instagram.com/raisahflorist" target="_blank">@raisahflorist</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <i class="fa-brands fa-tiktok"></i>
+                <div>
+                    <h4>TikTok</h4>
+                    <a href="https://tiktok.com/@raisahflorist" target="_blank">@raisahflorist</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h4>Email</h4>
+                    <a href="mailto:raisahflorist@gmail.com">raisahflorist@gmail.com</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MAP -->
+        <div class="contact-map">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=<YOUR-GMAP-EMBED>"
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2025 Raisah Florist</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

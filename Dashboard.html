@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Raisah Florist</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="page-header">
+    <h1 id="judulDashboard">Dashboard</h1>
+    <p id="subTitle"></p>
+</header>
+
+<nav class="menu">
+    <button class="btn" onclick="goTo('transaksi.html')" id="mTransaksi">Transaksi</button>
+    <button class="btn" onclick="goTo('pesanan.html')" id="mPesanan">Pesanan Masuk</button>
+    <button class="btn owner-only" onclick="goTo('inventory.html')" id="mInventory">Inventory</button>
+    <button class="btn-back" onclick="logout()">Logout</button>
+</nav>
+
+<script src="js/script.js"></script>
+</body>
+</html>
